@@ -545,7 +545,7 @@ function getHistoriasDemo() {
             status: "Concluída",
             generos: ["Comédia"],
             classificacao: "18+",
-            capitulos: 30
+            capitulos: 31
         },
         {
             id: "ke-club",
@@ -560,7 +560,7 @@ function getHistoriasDemo() {
             status: "Em andamento",
             generos: ["Ação"],
             classificacao: "18+",
-            capitulos: 51
+            capitulos: 52
         },
         {
             id: "ke-club-gadot-margot",
@@ -610,7 +610,7 @@ function getHistoriasDemo() {
             status: "Em andamento",
             generos: ["Fanfic"],
             classificacao: "18+",
-            capitulos: 4,
+            capitulos: 12,
             atualizacao: "25/09/2026"
         },
         {
@@ -619,6 +619,7 @@ function getHistoriasDemo() {
             sinopse: "Obra disponível exclusivamente no Wattpad. A sinopse completa e os detalhes da publicação podem ser consultados diretamente na página original.",
             sinopse_completa: false,
             capa_url: "covers/my-wifes-secrets-extended.webp",
+            capitulos: 11,
             link_wattpad_externo: "https://www.wattpad.com/story/323824414-my-wife%27s-secrets-extended",
             escritora_nome: "Qz",
             escritoras_ids: ["qz"]
