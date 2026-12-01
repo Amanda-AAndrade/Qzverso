@@ -616,13 +616,17 @@ function getHistoriasDemo() {
         {
             id: "my-wifes-secrets-extended",
             titulo: "My Wife's Secrets (Extended)",
-            sinopse: "Obra disponível exclusivamente no Wattpad. A sinopse completa e os detalhes da publicação podem ser consultados diretamente na página original.",
-            sinopse_completa: false,
+            sinopse: "Lauren Javros tem a vida que sempre imaginou. Filha de um grande empresário prestes a se aposentar, ela se prepara para assumir o legado da família enquanto desfruta de um casamento sereno ao lado de Camila, uma mulher encantadora, generosa e dona de um sorriso que transformou tudo desde o dia em que se conheceram.\n\nJuntas, construíram uma rotina que parece perfeita.\n\nParece.\n\nSerá que a vida perfeita de Javros consegue suportar os segredos de sua esposa?\n\nATENÇÃO: Contém cenas de sexo explícito.\n\nEsta obra utiliza nomes e imagens de pessoas públicas de forma totalmente fictícia.",
+            sinopse_completa: true,
             capa_url: "covers/my-wifes-secrets-extended.webp",
-            capitulos: 11,
+            capitulos: 38,
             link_wattpad_externo: "https://www.wattpad.com/story/323824414-my-wife%27s-secrets-extended",
             escritora_nome: "Qz",
-            escritoras_ids: ["qz"]
+            escritoras_ids: ["qz"],
+            status: "Em andamento",
+            generos: ["Fanfic", "Camila Cabello", "Personagem Original (OC)", "LGBTQIA+", "Lésbico"],
+            classificacao: "Madura",
+            atualizacao: "25/05/2026"
         },
         {
             id: "love-me-better",
