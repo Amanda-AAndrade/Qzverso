@@ -33,6 +33,76 @@
     box-sizing: border-box;
 }
 
+/* SCROLLBAR PERSONALIZADA — discreta, fina e arredondada */
+html {
+    scrollbar-width: thin;
+    scrollbar-color: #9333ea rgba(18, 18, 28, 0.55);
+}
+
+* {
+    scrollbar-width: thin;
+    scrollbar-color: #9333ea rgba(18, 18, 28, 0.55);
+}
+
+*::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+}
+
+*::-webkit-scrollbar-track {
+    background: rgba(18, 18, 28, 0.45);
+    border-radius: 999px;
+    margin: 5px 2px;
+}
+
+*::-webkit-scrollbar-thumb {
+    min-height: 34px;
+    background: linear-gradient(180deg, #c084fc 0%, #9333ea 55%, #6b21a8 100%);
+    border: 1.5px solid rgba(18, 18, 28, 0.9);
+    border-radius: 999px;
+    background-clip: padding-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #d8b4fe 0%, #a855f7 55%, #7e22ce 100%);
+}
+
+*::-webkit-scrollbar-corner {
+    background: transparent;
+}
+
+/* A rolagem do modal acompanha o mesmo acabamento do portal. */
+#modal-historia,
+#modal-historia .modal-glass {
+    scrollbar-width: thin;
+    scrollbar-color: #9333ea rgba(18, 18, 28, 0.55);
+}
+
+#modal-historia::-webkit-scrollbar,
+#modal-historia .modal-glass::-webkit-scrollbar {
+    width: 7px;
+}
+
+#modal-historia::-webkit-scrollbar-track,
+#modal-historia .modal-glass::-webkit-scrollbar-track {
+    background: rgba(18, 18, 28, 0.45);
+    border-radius: 999px;
+    margin: 6px 2px;
+}
+
+#modal-historia::-webkit-scrollbar-thumb,
+#modal-historia .modal-glass::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #c084fc, #9333ea 55%, #6b21a8);
+    border: 1.5px solid rgba(18, 18, 28, 0.9);
+    border-radius: 999px;
+    background-clip: padding-box;
+}
+
+#modal-historia::-webkit-scrollbar-thumb:hover,
+#modal-historia .modal-glass::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #d8b4fe, #a855f7 55%, #7e22ce);
+}
+
 body {
     background-color: var(--bg-main);
     color: var(--text-main);
