@@ -121,13 +121,14 @@ function renderizarHistorias(lista) {
 
         const metaHtml = metadados.length ? '<div class="story-meta-row">' + metadados.join("") + '</div>' : "";
         const metricasHtml = metricas.length ? '<div class="story-metrics">' + metricas.join("") + '</div>' : "";
-        const plataformaPrincipal = h.link_leitura_externo ? "Fanficando" : (h.link_wattpad_externo ? "Wattpad" : "Qzverso");
-        const iconePlataforma = plataformaPrincipal === "Wattpad" ? "fa-book-open" : "fa-arrow-up-right-from-square";
+        const plataformas = [];
+        if (h.link_leitura_externo) plataformas.push('<span class="card-platform-badge"><i class="fa-solid fa-arrow-up-right-from-square"></i> Fanficando</span>');
+        if (h.link_wattpad_externo) plataformas.push('<span class="card-platform-badge card-platform-wattpad"><i class="fa-solid fa-book-open"></i> Wattpad</span>');
         return '<article class="story-card"><button type="button" class="story-card-button" data-story-id="' + id + '" aria-label="Ver detalhes de ' + titulo + '">' +
-            '<div class="card-cover-wrapper">' + (h.id === "ke-club" ? '<span class="card-main-badge">HISTÓRIA PRINCIPAL</span>' : '') + '<img src="' + capa + '" class="card-cover-img" alt="Capa de ' + titulo + '" loading="lazy"><span class="card-platform-badge"><i class="fa-solid ' + iconePlataforma + '"></i> ' + plataformaPrincipal + '</span></div>' +
+            '<div class="card-cover-wrapper">' + (h.id === "ke-club" ? '<span class="card-main-badge">HISTÓRIA PRINCIPAL</span>' : '') + '<img src="' + capa + '" class="card-cover-img" alt="Capa de ' + titulo + '" loading="lazy">' + plataformas.join("") + '</div>' +
             '<div class="card-body"><div class="card-title-text">' + titulo + '</div><div class="card-author-text"><i class="fa-solid fa-pen-nib"></i> ' + autora + '</div>' +
             metaHtml + '<div class="card-synopsis-snippet">' + sinopse + '</div>' + metricasHtml +
-            '<div class="card-footer-action"><span>' + plataformaPrincipal + '</span><span>Ver detalhes <i class="fa-solid fa-arrow-right"></i></span></div></div></button></article>';
+            '<div class="card-footer-action"><span>' + (h.link_leitura_externo ? 'Fanficando' : '') + (h.link_leitura_externo && h.link_wattpad_externo ? ' · ' : '') + (h.link_wattpad_externo ? 'Wattpad' : '') + '</span><span>Ver detalhes <i class="fa-solid fa-arrow-right"></i></span></div></div></button></article>';
     }).join("");
 
     grade.querySelectorAll(".story-card-button").forEach(function (button) {
@@ -537,6 +538,7 @@ function getHistoriasDemo() {
             sinopse: "Lauren Baker acreditava que estava no caminho certo para o sucesso quando se tornou colunista júnior de um dos maiores jornais impressos de Chicago. No entanto, suas opiniões fortes e sua atitude ousada em um ambiente conservador acabaram custando seu emprego. Após enfrentar um período difícil, uma improvável oportunidade surge: apresentar a previsão do tempo na emissora de maior audiência de Illinois. Embora longe de seus planos iniciais, essa nova fase traz uma perspectiva inesperada para sua vida profissional.\n\nEnquanto navega por uma rotina agitada, uma vida amorosa desastrosa e expectativas frustradas, Lauren cruza o caminho de Camila, uma mulher de bem com a vida e cheia de talentos que, após um divórcio conturbado, sustenta-se como motorista de aplicativo.\n\nQuando Lauren decide desistir do amor, entre o caos diário e as surpresas da vida, será que alguém realmente se importará em ficar? Uma história de encontros improváveis, recomeços e beleza do amor que surge quando menos se espera.",
             sinopse_completa: true,
             capa_url: "covers/the-weather-girl.jpg",
+            link_wattpad_externo: "https://www.wattpad.com/story/374734688-the-weather-girl",
             link_leitura_externo: "https://www.fanficando.com/story/187",
             escritora_nome: "Qz e Julia Laura",
             escritoras_ids: ["qz", "julia"],
@@ -551,6 +553,7 @@ function getHistoriasDemo() {
             sinopse: "Entre tantos outros bares pelas ruas de Nova York, o KE Bar seria apenas mais um, se não fosse a porta de entrada do lugar perfeito para satisfazer todos os seus desejos do corpo e luxúria: O KE Club.\n\nDona da melhor noite novaiorquina, da metade dos negócios ilícitos da cidade e de uma beleza matadora, Karla Escorpia pode ser seu melhor sonho ou seu pior pesadelo e Lauren Foster acaba de descobrir isso ao atravessar seu caminho. Como alguém que não tem nada a perder, suas escolhas são claras:\n\nMorra por ela ou pelas mãos dela.\n\nLauren intersexual.\n\nATENÇÃO: Contém cenas de sexo explícito, drogas ilícitas, palavrões e violência.\n\nEsta obra utiliza nomes e imagens de pessoas públicas, mas em nada condiz com a realidade. Todo o conteúdo narrado é totalmente fictício.",
             sinopse_completa: true,
             capa_url: "covers/ke-club.jpg",
+            link_wattpad_externo: "https://www.wattpad.com/story/338466266-ke-club",
             link_leitura_externo: "https://www.fanficando.com/story/653",
             escritora_nome: "Qz e Marina",
             escritoras_ids: ["qz", "marina"],
@@ -565,6 +568,7 @@ function getHistoriasDemo() {
             sinopse: "Quando o KE Club ainda dava seus primeiros passos para o sucesso que viria a tornar-se anos à frente, Gal Gadot escolheu ser a pessoa fiel de Karla Escorpia. Contudo...",
             sinopse_completa: false,
             capa_url: "covers/ke-club-gadot-margot.jpg",
+            link_wattpad_externo: "https://www.wattpad.com/story/350798477-ke-club-gadot-e-margot-one-shot",
             link_leitura_externo: "https://www.fanficando.com/author/365",
             link_tipo: "perfil",
             escritora_nome: "Qz e Marina",
@@ -581,6 +585,7 @@ function getHistoriasDemo() {
             sinopse: "Em meio à rotina dos dias que parecem iguais, existem histórias que insistem em nascer nos detalhes (ou pensamentos também). Esta é uma coletânea de crônicas...",
             sinopse_completa: false,
             capa_url: "covers/todo-dia-elas.jpg",
+            link_wattpad_externo: "https://www.wattpad.com/story/410916962-todo-dia-elas-cr%C3%B4nicas-camren",
             link_leitura_externo: "https://www.fanficando.com/author/282",
             link_tipo: "perfil",
             escritora_nome: "Julia Laura",
@@ -597,6 +602,7 @@ function getHistoriasDemo() {
             sinopse: "No submundo intocável da máfia toscana, Lauren Baldoni construiu sua autoridade com frieza e estratégia, desafiando estruturas geracionais que jamais deveriam ser...",
             sinopse_completa: false,
             capa_url: "covers/ultraviolence.jpg",
+            link_wattpad_externo: "https://www.wattpad.com/story/391103503-ultraviolence",
             link_leitura_externo: "https://www.fanficando.com/author/282",
             link_tipo: "perfil",
             escritora_nome: "Julia Laura",
@@ -612,10 +618,26 @@ function getHistoriasDemo() {
             titulo: "My Wife's Secrets (Extended)",
             sinopse: "Obra disponível exclusivamente no Wattpad. A sinopse completa e os detalhes da publicação podem ser consultados diretamente na página original.",
             sinopse_completa: false,
-            capa_url: "covers/my-wifes-secrets-extended.png",
+            capa_url: "covers/my-wifes-secrets-extended.webp",
             link_wattpad_externo: "https://www.wattpad.com/story/323824414-my-wife%27s-secrets-extended",
             escritora_nome: "Qz",
             escritoras_ids: ["qz"]
+        },
+        {
+            id: "love-me-better",
+            titulo: "Love Me Better",
+            sinopse: "A realização do sonho de uma vida pode ser o motivo de uma das maiores felicidades possíveis de se alcançar, mas tudo que é conquistado exige alguns sacrifícios, e às vezes, são escolhas que nem temos a real consciência que fizemos.\n\nNove anos depois de deixar sua cidade natal atrás de um desses sonhos, a Dra. Lauren Reeves recebe uma excelente proposta profissional cobiçada por todos os seus colegas, mas que pode trazer à tona velhas histórias do passado que ela acreditava que não reviveria.\n\nUma história sobre amor em todas as suas formas e as artimanhas do destino.\n\nLauren intersexual (GIP).\n\nATENÇÃO: Contém cenas de sexo explícito.\n\nEsta obra utiliza nomes e imagens de pessoas públicas, mas que em nada condiz com a realidade. Todo o conteúdo narrado é totalmente fictício.",
+            sinopse_completa: true,
+            capa_url: "covers/love-me-better.webp",
+            link_wattpad_externo: "https://www.wattpad.com/story/346530245-love-me-better",
+            escritora_nome: "Qz",
+            escritoras_ids: ["qz"],
+            status: "Em andamento",
+            generos: ["Romance", "Drama", "Fanfic"],
+            capitulos: 40,
+            visualizacoes_texto: "833 mil",
+            curtidas_texto: "63,2 mil",
+            atualizacao: "06/09/2026"
         },
     ];
 }
