@@ -593,6 +593,47 @@ h1, h2, h3, h4, .brand-name {
     .nav-search-bar { display: none; }
 }
 
+/* LINKS DO RODAPÉ — paleta consistente com a identidade Qzverso */
+.footer-glass a,
+.footer-glass a:visited {
+    color: #c4b5fd;
+    text-decoration: none;
+    text-decoration-color: transparent;
+    text-underline-offset: 4px;
+    transition: color .2s ease, text-decoration-color .2s ease, opacity .2s ease;
+}
+
+.footer-glass .footer-links a,
+.footer-glass .footer-links a:visited {
+    color: #c4b5fd;
+    display: inline-block;
+    margin: 0 .45rem .35rem 0;
+}
+
+.footer-glass .footer-social > p:not(.footer-platform-note) a,
+.footer-glass .footer-social > p:not(.footer-platform-note) a:visited {
+    color: #d8b4fe;
+}
+
+.footer-glass .footer-platform-links > p:not(.footer-platform-note) a,
+.footer-glass .footer-platform-links > p:not(.footer-platform-note) a:visited {
+    color: #a5b4fc;
+}
+
+.footer-glass a:hover,
+.footer-glass a:focus-visible {
+    color: #ffffff;
+    text-decoration: underline;
+    text-decoration-color: #a855f7;
+    opacity: 1;
+}
+
+.footer-glass a:focus-visible {
+    outline: 2px solid #c084fc;
+    outline-offset: 3px;
+    border-radius: 3px;
+}
+
 /* FOOTER */
 .footer-glass {
     background: #08080c;
