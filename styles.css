@@ -2134,3 +2134,11 @@ h1, h2, h3, h4, .brand-name {
         justify-content: flex-start;
     }
 }
+
+
+/* Selo Wattpad em segundo nível quando a obra também está no Fanficando */
+.card-platform-badge + .card-platform-wattpad {
+    top: 42px;
+    border-color: rgba(0, 191, 255, 0.75);
+    color: #75dfff;
+}
