@@ -33,6 +33,31 @@
     box-sizing: border-box;
 }
 
+/* BARRA DE ROLAGEM PRINCIPAL — roxo Qzverso */
+html {
+    scrollbar-width: thin;
+    scrollbar-color: #9333ea #15121f;
+}
+
+html::-webkit-scrollbar {
+    width: 9px;
+}
+
+html::-webkit-scrollbar-track {
+    background: #15121f;
+    border-left: 1px solid rgba(168, 85, 247, 0.12);
+}
+
+html::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #d8b4fe 0%, #a855f7 42%, #7e22ce 100%);
+    border: 2px solid #15121f;
+    border-radius: 999px;
+}
+
+html::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #e9d5ff 0%, #c084fc 42%, #9333ea 100%);
+}
+
 /* SCROLLBAR PERSONALIZADA — somente na visualização das histórias */
 #modal-historia,
 #modal-historia .modal-glass {
