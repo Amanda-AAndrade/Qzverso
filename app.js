@@ -166,7 +166,7 @@ function renderizarDestaque() {
 
 function obterPerfisWattpad(h) {
     const perfis = {
-        qz: { nome: "Qz", url: "https://www.wattpad.com/user/CabellitaQ" },
+        cabellitaq: { nome: "CabellitaQ", url: "https://www.wattpad.com/user/CabellitaQ" },
         julia: { nome: "Julia", url: "https://www.wattpad.com/user/julia_katycats" }
     };
     const ids = Array.isArray(h && h.escritoras_ids) ? h.escritoras_ids : [];
@@ -293,7 +293,7 @@ function aplicarFiltros() {
     const campo = document.getElementById("input-busca");
     const termo = normalizarTexto(campo ? campo.value : "");
     const nomesEscritoras = {
-        qz: "Qz",
+        cabellitaq: "CabellitaQ",
         julia: "Julia Laura",
         marina: "Marina"
     };
@@ -412,8 +412,8 @@ async function handleLogin(event) {
         if (!data.access_token) throw new Error("A resposta da API não trouxe um token de acesso.");
         token = data.access_token;
         userData = { nome: data.nome || email, tipo: data.tipo_usuario || "leitor" };
-        localStorage.setItem("qz_token", token);
-        localStorage.setItem("qz_user", JSON.stringify(userData));
+        localStorage.setItem(" cabellitaQ_token", token);
+        localStorage.setItem("cabellitaQ_user", JSON.stringify(userData));
         checkAuthState();
         closeModal("modal-auth");
         showToast("Acesso realizado com sucesso.", "success");
@@ -487,8 +487,8 @@ function checkAuthState() {
 }
 
 function logout() {
-    localStorage.removeItem("qz_token");
-    localStorage.removeItem("qz_user");
+    localStorage.removeItem("cabellitaq_token");
+    localStorage.removeItem("cabellitaq_user");
     token = null;
     userData = {};
     checkAuthState();
@@ -540,8 +540,8 @@ function getHistoriasDemo() {
             capa_url: "covers/the-weather-girl.jpg",
             link_wattpad_externo: "https://www.wattpad.com/story/374734688-the-weather-girl",
             link_leitura_externo: "https://www.fanficando.com/story/187",
-            escritora_nome: "Qz e Julia Laura",
-            escritoras_ids: ["qz", "julia"],
+            escritora_nome: "CabellitaQ e Julia Laura",
+            escritoras_ids: ["cabellitaq", "julia"],
             status: "Concluída",
             generos: ["Comédia"],
             classificacao: "18+",
@@ -555,8 +555,8 @@ function getHistoriasDemo() {
             capa_url: "covers/ke-club.jpg",
             link_wattpad_externo: "https://www.wattpad.com/story/338466266-ke-club",
             link_leitura_externo: "https://www.fanficando.com/story/653",
-            escritora_nome: "Qz e Marina",
-            escritoras_ids: ["qz", "marina"],
+            escritora_nome: "CabellitaQ e Marina",
+            escritoras_ids: ["cabellitaq", "marina"],
             status: "Em andamento",
             generos: ["Ação"],
             classificacao: "18+",
@@ -571,8 +571,8 @@ function getHistoriasDemo() {
             link_wattpad_externo: "https://www.wattpad.com/story/350798477-ke-club-gadot-e-margot-one-shot",
             link_leitura_externo: "https://www.fanficando.com/author/365",
             link_tipo: "perfil",
-            escritora_nome: "Qz e Marina",
-            escritoras_ids: ["qz", "marina"],
+            escritora_nome: "CabellitaQ e Marina",
+            escritoras_ids: ["cabellitaq", "marina"],
             status: "Concluída",
             generos: ["Romance"],
             classificacao: "18+",
@@ -621,8 +621,8 @@ function getHistoriasDemo() {
             capa_url: "covers/my-wifes-secrets-extended.webp",
             capitulos: 38,
             link_wattpad_externo: "https://www.wattpad.com/story/323824414-my-wife%27s-secrets-extended",
-            escritora_nome: "Qz",
-            escritoras_ids: ["qz"],
+            escritora_nome: "CabellitaQ",
+            escritoras_ids: ["cabellitaq"],
             status: "Em andamento",
             generos: ["Fanfic", "Camila Cabello", "Personagem Original (OC)", "LGBTQIA+", "Lésbico"],
             classificacao: "Madura",
@@ -635,8 +635,8 @@ function getHistoriasDemo() {
             sinopse_completa: true,
             capa_url: "covers/love-me-better.webp",
             link_wattpad_externo: "https://www.wattpad.com/story/346530245-love-me-better",
-            escritora_nome: "Qz",
-            escritoras_ids: ["qz"],
+            escritora_nome: "CabellitaQ",
+            escritoras_ids: ["cabellitaq"],
             status: "Em andamento",
             generos: ["Romance", "Drama", "Fanfic"],
             capitulos: 40,
