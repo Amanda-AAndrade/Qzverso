@@ -412,7 +412,7 @@ async function handleLogin(event) {
         if (!data.access_token) throw new Error("A resposta da API não trouxe um token de acesso.");
         token = data.access_token;
         userData = { nome: data.nome || email, tipo: data.tipo_usuario || "leitor" };
-        localStorage.setItem(" cabellitaQ_token", token);
+        localStorage.setItem(" cabellitaq_token", token);
         localStorage.setItem("cabellitaQ_user", JSON.stringify(userData));
         checkAuthState();
         closeModal("modal-auth");
@@ -624,7 +624,7 @@ function getHistoriasDemo() {
             escritora_nome: "CabellitaQ",
             escritoras_ids: ["cabellitaq"],
             status: "Em andamento",
-            generos: ["Fanfic", "Camila Cabello", "Personagem Original (OC)", "LGBTQIA+", "Lésbico"],
+            generos: ["Fanfic", "Camila Cabello", "Personagem Original (OC)", "LGBTQIA+", "Lésbica"],
             classificacao: "Madura",
             atualizacao: "25/05/2026"
         },
