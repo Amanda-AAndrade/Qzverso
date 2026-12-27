@@ -17,8 +17,8 @@
     <meta property="og:url" content="https://www.qzverso.com.br/">
     <meta property="og:image" content="https://www.qzverso.com.br/qzverso.jpg">
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Qzverso | Fanfic LGBTQIA+ e Literatura Lésbica">
-    <meta name="twitter:description" content="Vitrine de fanfics LGBTQIA+ e histórias lésbicas. e Intersexual">
+    <meta name="twitter:title" content="Qzverso | Fanfic LGBTQIA+ e Literatura Lésbica e Intersexual">
+    <meta name="twitter:description" content="Vitrine de fanfics LGBTQIA+ e narrativas lésbicas e intersexuais no universo Qzverso.">
     <meta name="twitter:image" content="https://www.qzverso.com.br/qzverso.jpg">
     <script type="application/ld+json">
     {
@@ -136,10 +136,20 @@
             </div>
             <div class="filter-section">
                 <div class="filter-pills" role="group" aria-label="Filtrar histórias por escritora">
-                    <button type="button" class="pill active" onclick="filtrarCategoria('todas', this)">Todas as obras</button>
-                    <button type="button" class="pill" onclick="filtrarCategoria('cabellitaq', this)"><i class="fa-solid fa-pen-nib"></i> CabellitaQ</button>
-                    <button type="button" class="pill" onclick="filtrarCategoria('julia', this)"><i class="fa-solid fa-pen-nib"></i> Julia Laura</button>
-                    <button type="button" class="pill" onclick="filtrarCategoria('marina', this)"><i class="fa-solid fa-pen-nib"></i> Marina</button>
+                    <button type="button" class="pill active" data-categoria="todas" aria-pressed="true" onclick="filtrarCategoria('todas')">
+    Todas as obras
+</button>
+<button type="button" class="pill" data-categoria="cabellitaq" aria-pressed="false" onclick="filtrarCategoria('cabellitaq')">
+    <i class="fa-solid fa-pen-nib"></i> CabellitaQ
+</button>
+
+<button type="button" class="pill" data-categoria="julia" aria-pressed="false" onclick="filtrarCategoria('julia')">
+    <i class="fa-solid fa-pen-nib"></i> Julia Laura
+</button>
+
+<button type="button" class="pill" data-categoria="marina" aria-pressed="false" onclick="filtrarCategoria('marina')">
+    <i class="fa-solid fa-pen-nib"></i> Marina
+</button>
                     <button type="button" class="pill pill-clear" onclick="limparBusca()"><i class="fa-solid fa-rotate-left"></i> Limpar filtros</button>
                 </div>
             </div>
@@ -307,6 +317,6 @@
     </div>
 
     <div id="app-toast" class="app-toast" role="status" aria-live="polite"></div>
-    <script src="app.js?v=qz-20261201-3"></script>
+   <script src="app.js?v=qz-filtro-1"></script>
 </body>
 </html>

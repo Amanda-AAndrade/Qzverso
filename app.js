@@ -240,15 +240,45 @@ function openHistoriaModal(id) {
     openModal("modal-historia");
 }
 
-function openFeaturedModal() {
-    if (historiasCache.length) openHistoriaModal(historiasCache[0].id);
-    else document.getElementById("vitrine")?.scrollIntoView({ behavior: "smooth" });
+
+function identificarEscritora(termo) {
+    const busca = normalizarTexto(termo)
+        .trim()
+        .replace(/\s+/g, " ");
+
+    if (busca.length < 4) return null;
+
+    const escritoras = [
+        { id: "cabellitaq", nome: "cabellitaq" },
+        { id: "julia", nome: "julia laura" },
+        { id: "marina", nome: "marina" }
+    ];
+
+    const correspondencias = escritoras.filter(
+        escritora => escritora.nome.startsWith(busca)
+    );
+
+    return correspondencias.length === 1
+        ? correspondencias[0].id
+        : null;
 }
 
-function filtrarCategoria(categoria, botao) {
+function atualizarBotoesCategoria(categoria) {
+    document.querySelectorAll(".filter-pills [data-categoria]").forEach(function (botao) {
+        const ativo = botao.dataset.categoria === categoria;
+        botao.classList.toggle("active", ativo);
+        botao.setAttribute("aria-pressed", String(ativo));
+    });
+}
+
+function filtrarCategoria(categoria) {
+    const campo = document.getElementById("input-busca");
+
+    if (campo && identificarEscritora(campo.value)) {
+        campo.value = "";
+    }
+
     categoriaAtual = categoria || "todas";
-    document.querySelectorAll(".filter-pills .pill").forEach(function (item) { item.classList.remove("active"); });
-    if (botao) botao.classList.add("active");
     aplicarFiltros();
 }
 
@@ -258,6 +288,7 @@ function inicializarBusca() {
 
     if (campo) {
         campo.addEventListener("input", filtrarHistorias);
+
         campo.addEventListener("keydown", function (event) {
             if (event.key === "Enter") {
                 event.preventDefault();
@@ -266,7 +297,9 @@ function inicializarBusca() {
         });
     }
 
-    if (botao) botao.addEventListener("click", executarBusca);
+    if (botao) {
+        botao.addEventListener("click", executarBusca);
+    }
 }
 
 function filtrarHistorias() {
@@ -275,23 +308,37 @@ function filtrarHistorias() {
 
 function executarBusca() {
     aplicarFiltros();
+
     const vitrine = document.getElementById("vitrine");
-    if (vitrine) vitrine.scrollIntoView({ behavior: "smooth", block: "start" });
+
+    if (vitrine) {
+        vitrine.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    }
 }
 
 function limparBusca() {
     const busca = document.getElementById("input-busca");
-    if (busca) busca.value = "";
+
+    if (busca) {
+        busca.value = "";
+    }
+
     categoriaAtual = "todas";
-    document.querySelectorAll(".filter-pills .pill").forEach(function (item, index) {
-        item.classList.toggle("active", index === 0);
-    });
     aplicarFiltros();
 }
 
 function aplicarFiltros() {
     const campo = document.getElementById("input-busca");
-    const termo = normalizarTexto(campo ? campo.value : "");
+    const termo = normalizarTexto(campo ? campo.value : "").trim();
+
+    const escritoraBuscada = identificarEscritora(termo);
+    const categoriaEfetiva = escritoraBuscada || categoriaAtual;
+
+    atualizarBotoesCategoria(categoriaEfetiva);
+
     const nomesEscritoras = {
         cabellitaq: "CabellitaQ",
         julia: "Julia Laura",
@@ -299,12 +346,16 @@ function aplicarFiltros() {
     };
 
     const filtradas = historiasCache.filter(function (h) {
-        const autorias = Array.isArray(h.escritoras_ids) ? h.escritoras_ids : [];
-        const categoriaOk = categoriaAtual === "todas" || autorias.includes(categoriaAtual);
+        const autorias = Array.isArray(h.escritoras_ids)
+            ? h.escritoras_ids : [];
 
-        // O portal Qzverso não é uma escritora; os filtros consideram apenas as autoras.
+        const categoriaOk = categoriaEfetiva === "todas"
+            || autorias.includes(categoriaEfetiva);
+
         const nomesAutores = autorias.length
-            ? autorias.map(function (id) { return nomesEscritoras[id] || ""; }).join(" ")
+            ? autorias.map(function (id) {
+                return nomesEscritoras[id] || "";
+            }).join(" ")
             : String(h.escritora_nome || "");
 
         const texto = normalizarTexto([
@@ -313,11 +364,23 @@ function aplicarFiltros() {
             nomesAutores
         ].join(" "));
 
-        return categoriaOk && (!termo || texto.includes(termo));
+        return categoriaOk && (
+            escritoraBuscada !== null
+            || !termo
+            || texto.includes(termo)
+        );
     });
+
     renderizarHistorias(filtradas);
+
     const status = document.getElementById("catalog-status");
-    if (status) status.textContent = filtradas.length + (filtradas.length === 1 ? " obra encontrada" : " obras encontradas");
+
+    if (status) {
+        status.textContent = filtradas.length +
+            (filtradas.length === 1
+                ? " obra encontrada"
+                : " obras encontradas");
+    }
 }
 
 function renderizarParceiros() {
