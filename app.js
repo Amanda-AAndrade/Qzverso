@@ -589,11 +589,42 @@ function obterLinkExternoSeguro(value) {
 }
 
 function obterImagemSegura(value) {
-    if (!value) return "";
+    if (typeof value !== "string") return "";
+
+    const caminho = value.trim();
+
+    if (!caminho) return "";
+
     try {
-        const url = new URL(String(value), window.location.href);
-        return ["http:", "https:"].includes(url.protocol) ? url.href : "";
-    } catch (error) { return ""; }
+        const url = new URL(caminho, window.location.href);
+
+        if (url.username || url.password) {
+            return "";
+        }
+
+        if (url.protocol === "https:") {
+            return url.href;
+        }
+
+        const ambienteLocal = [
+            "localhost",
+            "127.0.0.1",
+            "[::1]"
+        ].includes(window.location.hostname);
+
+        if (
+            url.protocol === "http:" &&
+            ambienteLocal &&
+            url.origin === window.location.origin
+        ) {
+            return url.href;
+        }
+
+        return "";
+
+    } catch (error) {
+        return "";
+    }
 }
 
 function showToast(message, type) {
