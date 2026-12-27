@@ -518,7 +518,7 @@ async function handleNovaObra(event) {
     const sinopse = document.getElementById("obra-sinopse").value.trim();
     const capa_url = document.getElementById("obra-capa").value.trim();
     const link = obterLinkExternoSeguro(document.getElementById("obra-link").value.trim());
-    if (!link) { showToast("Informe um endereço HTTP ou HTTPS válido para a leitura oficial.", "error"); return; }
+    if (!link) { showToast("Informe um endereço HTTPS válido para a leitura oficial.", "error"); return; }
 
     try {
         await requisicaoApi("/historias", {
@@ -571,9 +571,21 @@ function escapeHtml(value) {
 
 function obterLinkExternoSeguro(value) {
     try {
-        const url = new URL(String(value || ""));
-        return ["http:", "https:"].includes(url.protocol) ? url.href : "";
-    } catch (error) { return ""; }
+        const url = new URL(String(value || "").trim());
+
+        if (url.protocol !== "https:") {
+            return "";
+        }
+
+        if (url.username || url.password) {
+            return "";
+        }
+
+        return url.href;
+
+    } catch (error) {
+        return "";
+    }
 }
 
 function obterImagemSegura(value) {
