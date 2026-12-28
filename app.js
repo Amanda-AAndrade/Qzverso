@@ -390,9 +390,54 @@ function renderizarParceiros() {
         { nome: "Fanficando", tipo: "Plataforma de leitura", descricao: "Ambiente externo onde as histórias são publicadas para leitura integral.", url: "https://www.fanficando.com/", icone: "fa-book-open" },
         { nome: "HMD Oficial", tipo: "Loja parceira", descricao: "Iniciativa ligada à cultura de fãs e a produtos que dialogam com o universo criativo do projeto.", url: "https://hmdoficial.lojavirtualnuvem.com.br/", icone: "fa-store" }
     ];
-    grade.innerHTML = parceiros.map(function (p) {
-        return '<article class="partner-card"><span class="partner-icon"><i class="fa-solid ' + p.icone + '"></i></span><span class="partner-type">' + escapeHtml(p.tipo) + '</span><h3>' + escapeHtml(p.nome) + '</h3><p>' + escapeHtml(p.descricao) + '</p><a href="' + escapeHtml(p.url) + '" target="_blank" rel="noopener noreferrer" class="text-link">Visitar parceiro <i class="fa-solid fa-arrow-up-right-from-square"></i></a></article>';
-    }).join("");
+    const fragmento = document.createDocumentFragment();
+
+parceiros.forEach(function (p) {
+    const card = document.createElement("article");
+    card.className = "partner-card";
+
+    const iconeContainer = document.createElement("span");
+    iconeContainer.className = "partner-icon";
+
+    const icone = document.createElement("i");
+    icone.className = "fa-solid " + p.icone;
+    icone.setAttribute("aria-hidden", "true");
+    iconeContainer.appendChild(icone);
+
+    const tipo = document.createElement("span");
+    tipo.className = "partner-type";
+    tipo.textContent = p.tipo;
+
+    const nome = document.createElement("h3");
+    nome.textContent = p.nome;
+
+    const descricao = document.createElement("p");
+    descricao.textContent = p.descricao;
+
+    card.append(iconeContainer, tipo, nome, descricao);
+
+    const url = obterLinkExternoSeguro(p.url);
+
+    if (url) {
+        const link = document.createElement("a");
+        link.href = url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.className = "text-link";
+        link.textContent = "Visitar parceiro ";
+
+        const seta = document.createElement("i");
+        seta.className = "fa-solid fa-arrow-up-right-from-square";
+        seta.setAttribute("aria-hidden", "true");
+
+        link.appendChild(seta);
+        card.appendChild(link);
+    }
+
+    fragmento.appendChild(card);
+});
+
+grade.replaceChildren(fragmento);
 }
 
 /* MODAIS E ABAS */
