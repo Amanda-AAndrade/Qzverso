@@ -190,7 +190,13 @@ function renderizarDestaque() {
         link.href = url;
         link.target = "_blank";
         link.rel = "noopener noreferrer";
-        link.innerHTML = 'Continuar na plataforma <i class="fa-solid fa-arrow-up-right-from-square"></i>';
+        link.textContent = "Continuar na plataforma ";
+
+const icone = document.createElement("i");
+icone.className = "fa-solid fa-arrow-up-right-from-square";
+icone.setAttribute("aria-hidden", "true");
+
+link.appendChild(icone);
     } else {
         link.href = "#vitrine";
         link.removeAttribute("target");
