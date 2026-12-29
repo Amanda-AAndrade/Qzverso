@@ -90,10 +90,44 @@ async function carregarHistorias() {
 function renderizarHistorias(lista) {
     const grade = document.getElementById("grid-historias");
     if (!grade) return;
-    if (!lista || !lista.length) {
-        grade.innerHTML = '<div class="empty-state"><span class="empty-state-icon"><i class="fa-solid fa-book-open"></i></span><h3>Nenhuma história encontrada</h3><p>Tente outro termo ou limpe os filtros para ver todas as obras.</p><button type="button" class="btn-secondary-glass" onclick="limparBusca()">Limpar filtros</button></div>';
-        return;
-    }
+   if (!lista || !lista.length) {
+    const estadoVazio = document.createElement("div");
+    estadoVazio.className = "empty-state";
+
+    const iconeContainer = document.createElement("span");
+    iconeContainer.className = "empty-state-icon";
+
+    const icone = document.createElement("i");
+    icone.className = "fa-solid fa-book-open";
+    icone.setAttribute("aria-hidden", "true");
+
+    iconeContainer.appendChild(icone);
+
+    const titulo = document.createElement("h3");
+    titulo.textContent = "Nenhuma história encontrada";
+
+    const mensagem = document.createElement("p");
+    mensagem.textContent =
+        "Tente outro termo ou limpe os filtros para ver todas as obras.";
+
+    const botao = document.createElement("button");
+    botao.type = "button";
+    botao.className = "btn-secondary-glass";
+    botao.textContent = "Limpar filtros";
+
+    botao.addEventListener("click", limparBusca);
+
+    estadoVazio.append(
+        iconeContainer,
+        titulo,
+        mensagem,
+        botao
+    );
+
+    grade.replaceChildren(estadoVazio);
+
+    return;
+}
 
     grade.innerHTML = lista.map(function (h) {
         const id = escapeHtml(String(h.id || ""));
